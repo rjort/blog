@@ -1,0 +1,34 @@
+baseURL: 'https://rjort.dev/'
+title: 'Rjort'
+theme: 'hextra'
+publishDir: 'out'
+
+defaultContentLanguage: 'pt'
+languages:
+  pt:
+    locale: 'pt-BR'
+    title: 'Rjort'
+
+permalinks:
+  page:
+    posts: '/posts/:slug/'
+
+frontmatter:
+  publishDate:
+    - 'publishDate'
+    - 'pubdate'
+    - 'date'
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+    guessSyntax: true
+    codeFences: true
+    lineNos: false
+
+params:
+  search:
+    enable: false

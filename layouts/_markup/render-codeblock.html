@@ -1,0 +1,6 @@
+{{- $lang := .Attributes.lang | default .Type -}}
+{{- if transform.CanHighlight $lang -}}
+  {{- highlight .Inner $lang .Options -}}
+{{- else -}}
+  <pre><code class="language-{{ $lang }}">{{ .Inner }}</code></pre>
+{{- end -}}

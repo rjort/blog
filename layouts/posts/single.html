@@ -1,0 +1,46 @@
+{{ define "main" }}
+<div class="flex flex-col md:flex-row w-full flex-grow gap-4 overflow-hidden min-h-0">
+
+  <!-- Coluna Esquerda: index: (Sumário de títulos) -->
+  <div class="w-full post-index-col md:w-[22%] border border-gray-500 flex flex-col bg-black overflow-hidden shrink-0 max-h-48 md:max-h-none">
+    {{ $headings := slice }}
+    {{ range findRESubmatch `(?is)<h([23])\b[^>]*\bid=["']([^"']+)["'][^>]*>(.*?)</h[23]>` (.Content | htmlUnescape) }}
+      {{ $headings = $headings | append (dict "id" (index . 2) "title" (index . 3 | plainify | htmlUnescape | strings.TrimSpace)) }}
+    {{ end }}
+
+    <div class="bg-gray-300 text-black px-2 font-bold flex justify-between shrink-0">
+      <span>index:</span>
+      <span>[{{ len $headings }}]</span>
+    </div>
+
+    <div class="overflow-y-auto p-2 space-y-1 text-sm flex-grow">
+      {{ if gt (len $headings) 0 }}
+        {{ range $headings }}
+          <a href="#{{ .id }}" class="nav-item flex items-center hover:bg-gray-300 hover:text-black cursor-pointer px-1 group truncate transition-colors">
+            <span class="mr-2 text-gray-500 group-hover:text-black nav-bullet">-</span>
+            <span class="truncate">{{ .title }}</span>
+          </a>
+        {{ end }}
+      {{ else }}
+        <div class="text-gray-600 italic p-1">[SEM TÓPICOS]</div>
+      {{ end }}
+    </div>
+  </div>
+
+  <!-- Coluna Direita: Log: <titulo> (Conteúdo do Markdown com rolagem própria) -->
+  <div class="w-full post-content-col md:flex-1 md:w-auto border border-gray-500 flex flex-col bg-black flex-grow overflow-hidden min-h-0">
+    <div class="bg-gray-300 text-black px-2 font-bold flex justify-between shrink-0">
+      <span class="truncate">Log: {{ .Title }}</span>
+      <span>[{{ .Date.Format "<02/01>" }}]</span>
+    </div>
+
+    <!-- Área de conteúdo com rolagem isolada -->
+    <div class="overflow-y-auto p-4 flex-grow min-h-0">
+      <div class="markdown-body">
+        {{ .Content }}
+      </div>
+    </div>
+  </div>
+
+</div>
+{{ end }}

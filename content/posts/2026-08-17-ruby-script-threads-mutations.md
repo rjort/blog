@@ -1,7 +1,8 @@
 ---
 title: "Ruby: script com threads e GraphQL"
 date: 2026-08-17
-published: true
+draft: false
+slug: ruby-script-threads-mutations
 summary: "Uma utilização real na empresa para o uso de script utilizando técnicas de threads."
 ---
 

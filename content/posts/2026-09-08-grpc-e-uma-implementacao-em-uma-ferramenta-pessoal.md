@@ -1,7 +1,8 @@
 ---
 title: "gRPC e uma implementação em uma ferramenta pessoal"
 date: 2026-09-08
-published: true
+draft: false
+slug: grpc-e-uma-implementacao-em-uma-ferramenta-pessoal
 summary: "Como tirei o SalvaAposta do papel usando gRPC, Protobuf, Python e Connect-RPC para integrar o frontend sem REST tradicional."
 ---
 

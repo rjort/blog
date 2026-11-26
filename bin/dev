@@ -1,12 +1,15 @@
-#!/usr/bin/env ruby
-# frozen_string_literal: true
+#!/usr/bin/env bash
+set -e
 
-root_dir = File.expand_path('..', __dir__)
+HUGO_CMD="hugo"
+if ! command -v hugo &> /dev/null; then
+  DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
+  if [ -x "$DIR/hugo" ]; then
+    HUGO_CMD="$DIR/hugo"
+  fi
+fi
 
-puts 'Start...'
-system("ruby #{File.join(root_dir, 'bin', 'build')}") || exit(1)
-
-puts ''
-puts 'http://localhost:3000'
-puts 'Ctrl+C para encerrar.'
-exec("bundle exec ruby -run -e httpd #{File.join(root_dir, 'out')} -p 3000")
+echo "Iniciando servidor local Hugo na porta 3000..."
+echo "Acesse http://localhost:3000"
+echo "Ctrl+C para encerrar."
+exec $HUGO_CMD server -p 3000

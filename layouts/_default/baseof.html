@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full bg-black overflow-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if .IsHome }}Rjort - Logs{{ else }}Log: {{ .Title }} - Rjort{{ end }}</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/tailwind.css?v={{ now.Unix }}">
+</head>
+<body class="bg-black text-gray-300 font-mono h-screen flex flex-col p-4 antialiased selection:bg-gray-300 selection:text-black overflow-hidden" data-page-type="{{ if .IsHome }}index{{ else }}show{{ end }}" data-root-path="/">
+
+  <!-- Header retro -->
+  <header class="flex justify-between items-center mb-4 border border-gray-500 p-2 bg-gray-900 shrink-0 gap-2">
+    <div class="font-bold truncate min-w-0">
+      {{ if .IsHome }}
+        <a href="/" class="hover:bg-gray-300 hover:text-black px-1">[Rjort]</a>
+      {{ else }}
+        <span class="truncate">Log: {{ .Title }}</span>
+      {{ end }}
+    </div>
+    <div class="font-bold shrink-0">
+      {{ if not .IsHome }}
+        <div class="flex items-center space-x-1">
+          <button id="btn-zoom-out" class="hover:bg-gray-300 hover:text-black px-1 cursor-pointer select-none" title="Zoom out [-]">[-]</button>
+          <button id="btn-zoom-in" class="hover:bg-gray-300 hover:text-black px-1 cursor-pointer select-none" title="Zoom in [+]">[+]</button>
+          <a href="/" class="hover:bg-gray-300 hover:text-black px-1 select-none" title="Voltar para Logs (ou pressione Backspace)">[&lt;-]</a>
+        </div>
+      {{ end }}
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow flex flex-col overflow-hidden min-h-0">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <!-- Footer retro -->
+  <footer class="mt-4 border border-gray-500 p-2 bg-gray-900 text-center font-bold text-gray-400 text-xs sm:text-sm shrink-0">
+    © 2026 Rjort. Todos os direitos reservados.
+  </footer>
+
+  <script src="/assets/terminal_nav.js?v={{ now.Unix }}"></script>
+</body>
+</html>
