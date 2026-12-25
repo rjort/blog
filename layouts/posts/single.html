@@ -27,15 +27,10 @@
     </div>
   </div>
 
-  <!-- Coluna Direita: Log: <titulo> (Conteúdo do Markdown com rolagem própria) -->
+  <!-- Coluna Direita: Conteúdo do Markdown com rolagem própria -->
   <div class="w-full post-content-col md:flex-1 md:w-auto border border-gray-500 flex flex-col bg-black flex-grow overflow-hidden min-h-0">
-    <div class="bg-gray-300 text-black px-2 font-bold flex justify-between shrink-0">
-      <span class="truncate">Log: {{ .Title }}</span>
-      <span>[{{ .Date.Format "<02/01>" }}]</span>
-    </div>
-
     <!-- Área de conteúdo com rolagem isolada -->
-    <div class="overflow-y-auto p-4 flex-grow min-h-0">
+    <div id="post-scroll-container" class="overflow-y-auto p-4 flex-grow min-h-0">
       <div class="markdown-body">
         {{ .Content }}
       </div>

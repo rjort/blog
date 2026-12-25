@@ -17,6 +17,44 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function getNavItems() {
+    return Array.from(document.querySelectorAll(".nav-item"));
+  }
+
+  function updateActiveState(scrollBehavior = "smooth") {
+    const items = getNavItems();
+    if (items.length === 0) return;
+
+    if (activeIndex < 0) activeIndex = 0;
+    if (activeIndex >= items.length) activeIndex = items.length - 1;
+
+    items.forEach((item, idx) => {
+      if (idx === activeIndex) {
+        item.classList.add("active-nav-link");
+        item.scrollIntoView({ block: "nearest", behavior: scrollBehavior });
+      } else {
+        item.classList.remove("active-nav-link");
+      }
+    });
+  }
+
+  function resolveHeadingFromLink(link) {
+    const href = link.getAttribute("href");
+    if (!href || !href.startsWith("#")) return null;
+
+    const rawId = href.slice(1);
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (_) {
+      // Mantém rawId caso não seja um URI válido
+    }
+
+    return document.getElementById(decodedId) || document.getElementById(rawId);
+  }
+
+  let syncActiveHeadingFromScroll = null;
+
   if (isPostPage) {
     applyZoom(currentZoom);
 
@@ -27,6 +65,9 @@ document.addEventListener("DOMContentLoaded", () => {
       btnZoomIn.addEventListener("click", (e) => {
         e.preventDefault();
         applyZoom(currentZoom + 0.1);
+        if (syncActiveHeadingFromScroll) {
+          requestAnimationFrame(syncActiveHeadingFromScroll);
+        }
       });
     }
 
@@ -34,32 +75,132 @@ document.addEventListener("DOMContentLoaded", () => {
       btnZoomOut.addEventListener("click", (e) => {
         e.preventDefault();
         applyZoom(currentZoom - 0.1);
+        if (syncActiveHeadingFromScroll) {
+          requestAnimationFrame(syncActiveHeadingFromScroll);
+        }
       });
+    }
+
+    // Scrollspy e clique interativo no painel index:
+    const scrollContainer =
+      document.getElementById("post-scroll-container") ||
+      document.querySelector(".post-content-col .overflow-y-auto");
+    const items = getNavItems();
+
+    if (scrollContainer && items.length > 0) {
+      const headingEntries = items.map((item, idx) => ({
+        idx,
+        item,
+        heading: resolveHeadingFromLink(item),
+      }));
+
+      let isProgrammaticScroll = false;
+      let scrollUnlockTimer = null;
+      let scrollTicking = false;
+
+      function lockScrollSpyTemporarily() {
+        isProgrammaticScroll = true;
+        if (scrollUnlockTimer) clearTimeout(scrollUnlockTimer);
+        scrollUnlockTimer = setTimeout(() => {
+          isProgrammaticScroll = false;
+          scrollUnlockTimer = null;
+        }, 650);
+      }
+
+      syncActiveHeadingFromScroll = function () {
+        if (isProgrammaticScroll) return;
+
+        const validEntries = headingEntries.filter((entry) => entry.heading);
+        if (validEntries.length === 0) return;
+
+        let nextIndex = validEntries[0].idx;
+        const isAtTop = scrollContainer.scrollTop <= 10;
+        const isAtBottom =
+          scrollContainer.scrollTop + scrollContainer.clientHeight >=
+          scrollContainer.scrollHeight - 8;
+
+        if (isAtTop) {
+          nextIndex = validEntries[0].idx;
+        } else if (isAtBottom) {
+          nextIndex = validEntries[validEntries.length - 1].idx;
+        } else {
+          const containerRect = scrollContainer.getBoundingClientRect();
+          const threshold = containerRect.top + 80;
+
+          for (const entry of validEntries) {
+            const rect = entry.heading.getBoundingClientRect();
+            if (rect.top <= threshold) {
+              nextIndex = entry.idx;
+            } else {
+              break;
+            }
+          }
+        }
+
+        if (nextIndex !== activeIndex) {
+          activeIndex = nextIndex;
+          updateActiveState("auto");
+        }
+      };
+
+      scrollContainer.addEventListener(
+        "scroll",
+        () => {
+          if (isProgrammaticScroll || scrollTicking) return;
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            syncActiveHeadingFromScroll();
+            scrollTicking = false;
+          });
+        },
+        { passive: true }
+      );
+
+      if ("onscrollend" in scrollContainer) {
+        scrollContainer.addEventListener("scrollend", () => {
+          if (isProgrammaticScroll) {
+            if (scrollUnlockTimer) {
+              clearTimeout(scrollUnlockTimer);
+              scrollUnlockTimer = null;
+            }
+            isProgrammaticScroll = false;
+          }
+        });
+      }
+
+      // Clique no mouse (e Enter via teclado) nos itens do index:
+      headingEntries.forEach(({ idx, item, heading }) => {
+        item.addEventListener("click", (e) => {
+          if (!heading) return;
+          e.preventDefault();
+
+          activeIndex = idx;
+          updateActiveState("smooth");
+          lockScrollSpyTemporarily();
+
+          heading.scrollIntoView({ behavior: "smooth", block: "start" });
+
+          const href = item.getAttribute("href");
+          if (href && history.replaceState) {
+            history.replaceState(null, "", href);
+          }
+        });
+      });
+
+      // Se a página abrir com um hash na URL, sincroniza o highlight inicial
+      if (window.location.hash) {
+        const initialTarget = resolveHeadingFromLink({
+          getAttribute: () => window.location.hash,
+        });
+        const match = headingEntries.find((entry) => entry.heading === initialTarget);
+        if (match) {
+          activeIndex = match.idx;
+        }
+      }
     }
   }
 
-  function getNavItems() {
-    return Array.from(document.querySelectorAll(".nav-item"));
-  }
-
-  function updateActiveState() {
-    const items = getNavItems();
-    if (items.length === 0) return;
-
-    if (activeIndex < 0) activeIndex = 0;
-    if (activeIndex >= items.length) activeIndex = items.length - 1;
-
-    items.forEach((item, idx) => {
-      if (idx === activeIndex) {
-        item.classList.add("active-nav-link");
-        item.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      } else {
-        item.classList.remove("active-nav-link");
-      }
-    });
-  }
-
-  updateActiveState();
+  updateActiveState("auto");
 
   document.addEventListener("keydown", (event) => {
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
@@ -76,7 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
           event.preventDefault();
           if (activeIndex < items.length - 1) {
             activeIndex++;
-            updateActiveState();
+            updateActiveState("smooth");
           }
         }
         break;
@@ -88,7 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
           event.preventDefault();
           if (activeIndex > 0) {
             activeIndex--;
-            updateActiveState();
+            updateActiveState("smooth");
           }
         }
         break;
@@ -108,6 +249,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isPostPage) {
           event.preventDefault();
           applyZoom(currentZoom + 0.1);
+          if (syncActiveHeadingFromScroll) {
+            requestAnimationFrame(syncActiveHeadingFromScroll);
+          }
         }
         break;
 
@@ -116,6 +260,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isPostPage) {
           event.preventDefault();
           applyZoom(currentZoom - 0.1);
+          if (syncActiveHeadingFromScroll) {
+            requestAnimationFrame(syncActiveHeadingFromScroll);
+          }
         }
         break;
 
@@ -123,6 +270,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isPostPage && (event.ctrlKey || event.metaKey)) {
           event.preventDefault();
           applyZoom(1.0);
+          if (syncActiveHeadingFromScroll) {
+            requestAnimationFrame(syncActiveHeadingFromScroll);
+          }
         }
         break;
 
