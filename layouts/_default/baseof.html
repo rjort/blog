@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ if .IsHome }}Rjort - Logs{{ else }}Log: {{ .Title }} - Rjort{{ end }}</title>
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icon.svg?v={{ now.Unix }}" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/tailwind.css?v={{ now.Unix }}">
 </head>
 <body class="bg-black text-gray-300 font-mono h-screen flex flex-col p-4 antialiased selection:bg-gray-300 selection:text-black overflow-hidden" data-page-type="{{ if .IsHome }}index{{ else }}show{{ end }}" data-root-path="/">
@@ -15,7 +15,7 @@
       {{ if .IsHome }}
         <a href="/" class="hover:bg-gray-300 hover:text-black px-1">[Rjort]</a>
       {{ else }}
-        <span class="truncate">Log: {{ .Title }}</span>
+        <span class="truncate">Log: [{{ .Date.Format "<02/01>" }}] {{ .Title }}</span>
       {{ end }}
     </div>
     <div class="font-bold shrink-0">

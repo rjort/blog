@@ -6,8 +6,6 @@ slug: ruby-script-threads-mutations
 summary: "Uma utilização real na empresa para o uso de script utilizando técnicas de threads."
 ---
 
-# Log: Script em Ruby para testes reais na empresa.
-
 ## Contexto
 
 Este artigo criei há um bom tempo para o blog da empresa (2021 ou 2022) e agora vou adicioná-lo aqui ao blog para iniciar os posts, uma vez que meu post sumiu do blog da mesma. Darei uma modificada para não ter que divulgar algumas informações quanto ao projeto da época e estou utilizando parte do rascunho que tinha no meu notebook pessoal.

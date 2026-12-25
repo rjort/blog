@@ -6,8 +6,6 @@ draft: false
 summary: Como uma entrevista de System Design me fez perceber que desenhar arquiteturas de software tem tudo a ver com uma boa sessão de RPG de mesa.
 ---
 
-# System Design ou RPG de Desenvolvimento, parte 1
-
 ## Introdução
 
 Recentemente fiz uma entrevista para Dev Mid-Level RoR, com 5 etapas, sendo a penúltima o System Design. Até então, na minha vida como desenvolvedor, isso seria apenas mais uma skill que eu só aprimoraria quando eu precisasse chegar ao próximo nível ou atuasse de forma mais próxima ao arquiteto/tech lead. Mas enfim, voltando à entrevista.
