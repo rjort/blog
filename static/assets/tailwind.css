@@ -10,3 +10,99 @@
 .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .vm, .chroma .nx { color: #e5e7eb !important; }
 .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .o, .chroma .ow { color: #f43f5e !important; }
 .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #6b7280 !important; font-style: italic; }
+
+/* Modais Retro Terminal (TUI) */
+.tui-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(0, 0, 0, 0.82);
+}
+.tui-modal-backdrop[hidden] {
+  display: none !important;
+}
+.tui-modal-box {
+  width: 100%;
+  max-width: 40rem;
+  max-height: 82vh;
+  background-color: #000000;
+  border: 1px solid #6b7280;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #d1d5db;
+}
+.tui-modal-header {
+  background-color: #d1d5db;
+  color: #000000;
+  padding: 0.2rem 0.5rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.tui-modal-close {
+  cursor: pointer;
+  padding: 0 0.25rem;
+  color: #000000;
+  font-weight: 700;
+  user-select: none;
+}
+.tui-modal-close:hover {
+  background-color: #000000;
+  color: #d1d5db;
+}
+.tui-modal-body {
+  padding: 1rem;
+  overflow-y: auto;
+  flex-grow: 1;
+  min-height: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.tui-modal-section + .tui-modal-section {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #374151;
+}
+.tui-modal-section-title {
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.tui-shortcut-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+.tui-shortcut-key {
+  min-width: 9.5rem;
+  flex-shrink: 0;
+  color: #fbbf24;
+  font-weight: 700;
+}
+.tui-changelog-meta {
+  color: #9ca3af;
+  font-size: 0.8rem;
+  margin-bottom: 0.45rem;
+}
+.tui-changelog-list {
+  list-style-type: none;
+  padding-left: 0.25rem;
+}
+.tui-changelog-list li {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+.tui-changelog-bullet {
+  color: #6b7280;
+  flex-shrink: 0;
+}

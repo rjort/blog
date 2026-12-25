@@ -30,5 +30,6 @@ markup:
     lineNos: false
 
 params:
+  version: '2.1.0'
   search:
     enable: false
