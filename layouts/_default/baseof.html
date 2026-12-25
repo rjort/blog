@@ -11,15 +11,17 @@
 
   <!-- Header retro -->
   <header class="flex justify-between items-center mb-4 border border-gray-500 p-2 bg-gray-900 shrink-0 gap-2">
-    <div class="font-bold truncate min-w-0">
+    <div class="font-bold truncate min-w-0 flex items-center">
       {{ if .IsHome }}
-        <a href="/" class="hover:bg-gray-300 hover:text-black px-1">[Rjort]</a>
+        <a href="/" class="hover:bg-gray-300 hover:text-black px-1">[Rjort]</a><button id="btn-open-changelog" type="button" class="text-gray-400 hover:bg-gray-300 hover:text-black px-1 cursor-pointer select-none" title="Histórico de alterações (v{{ site.Params.version }})" aria-label="Versão {{ site.Params.version }} — abrir changelog">[{{ site.Params.version }}]</button>
       {{ else }}
         <span class="truncate">Log: [{{ .Date.Format "<02/01>" }}] {{ .Title }}</span>
       {{ end }}
     </div>
     <div class="font-bold shrink-0">
-      {{ if not .IsHome }}
+      {{ if .IsHome }}
+        <button id="btn-open-help" type="button" class="hover:bg-gray-300 hover:text-black px-1 cursor-pointer select-none" title="Ajuda e navegação [!]" aria-label="Abrir ajuda de navegação">[!]</button>
+      {{ else }}
         <div class="flex items-center space-x-1">
           <button id="btn-zoom-out" class="hover:bg-gray-300 hover:text-black px-1 cursor-pointer select-none" title="Zoom out [-]">[-]</button>
           <button id="btn-zoom-in" class="hover:bg-gray-300 hover:text-black px-1 cursor-pointer select-none" title="Zoom in [+]">[+]</button>
@@ -38,6 +40,11 @@
   <footer class="mt-4 border border-gray-500 p-2 bg-gray-900 text-center font-bold text-gray-400 text-xs sm:text-sm shrink-0">
     © 2026 Rjort. Todos os direitos reservados.
   </footer>
+
+  {{ if .IsHome }}
+    {{ partial "modal-help.html" . }}
+    {{ partial "modal-changelog.html" . }}
+  {{ end }}
 
   <script src="/assets/terminal_nav.js?v={{ now.Unix }}"></script>
 </body>

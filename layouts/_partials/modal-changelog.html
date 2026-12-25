@@ -1,0 +1,25 @@
+<div id="modal-changelog" class="tui-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-changelog-title" hidden>
+  <div class="tui-modal-box">
+    <div class="tui-modal-header">
+      <span id="modal-changelog-title">Changelog: Rjort [v{{ site.Params.version }}]</span>
+      <button type="button" class="tui-modal-close" data-modal-close aria-label="Fechar changelog">[x]</button>
+    </div>
+
+    <div class="tui-modal-body">
+      {{ range hugo.Data.changelog.releases }}
+        <div class="tui-modal-section">
+          <div class="tui-modal-section-title">[v{{ .version }}] — {{ .summary }}</div>
+          <div class="tui-changelog-meta">&lt;{{ .date }}&gt;</div>
+          <ul class="tui-changelog-list">
+            {{ range .changes }}
+              <li>
+                <span class="tui-changelog-bullet">-</span>
+                <span>{{ . }}</span>
+              </li>
+            {{ end }}
+          </ul>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</div>
