@@ -1,6 +1,20 @@
 {{ define "main" }}
 <div class="w-full border border-gray-500 flex flex-col bg-black flex-grow overflow-hidden min-h-0">
   {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ $months := dict
+    "01" "Janeiro"
+    "02" "Fevereiro"
+    "03" "Março"
+    "04" "Abril"
+    "05" "Maio"
+    "06" "Junho"
+    "07" "Julho"
+    "08" "Agosto"
+    "09" "Setembro"
+    "10" "Outubro"
+    "11" "Novembro"
+    "12" "Dezembro"
+  }}
   <div class="bg-gray-300 text-black px-2 font-bold flex justify-between shrink-0">
     <span>Logs:</span>
     <span>[{{ len $posts }}]</span>
@@ -10,13 +24,19 @@
     {{ range ($posts.GroupByDate "2006") }}
       <div class="space-y-2">
         <div class="font-bold text-gray-200">{{ .Key }}:</div>
-        <div class="space-y-1 pl-2">
-          {{ range .Pages }}
-            <a href="{{ .RelPermalink }}" class="nav-item flex items-center hover:bg-gray-300 hover:text-black cursor-pointer px-1 group font-mono text-sm sm:text-base transition-colors">
-              <span class="mr-2 text-gray-500 group-hover:text-black nav-bullet">-</span>
-              <span class="mr-2 text-gray-400 group-hover:text-black nav-date">{{ .Date.Format "<02/01>" }}:</span>
-              <span class="truncate">{{ .Title }}</span>
-            </a>
+        <div class="space-y-2 pl-2">
+          {{ range (.Pages.GroupByDate "01") }}
+            <div class="space-y-1">
+              <div class="font-bold text-gray-400 text-sm">{{ index $months .Key }}:</div>
+              <div class="space-y-1 pl-2">
+                {{ range .Pages }}
+                  <a href="{{ .RelPermalink }}" class="nav-item flex items-center hover:bg-gray-300 hover:text-black cursor-pointer px-1 group font-mono text-sm sm:text-base transition-colors">
+                    <span class="mr-2 text-gray-500 group-hover:text-black nav-bullet">-</span>
+                    <span class="truncate">{{ .Title }}</span>
+                  </a>
+                {{ end }}
+              </div>
+            </div>
           {{ end }}
         </div>
       </div>
