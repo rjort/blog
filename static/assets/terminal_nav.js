@@ -1,6 +1,69 @@
 document.addEventListener("DOMContentLoaded", () => {
   const isPostPage = document.body.dataset.pageType === "show";
   let activeIndex = 0;
+  let activeModal = null;
+  let lastFocusedBeforeModal = null;
+
+  // Gerenciamento de Modais Retro Terminal (TUI)
+  function openModal(modal) {
+    if (!modal) return;
+    if (activeModal && activeModal !== modal) {
+      activeModal.hidden = true;
+    }
+    lastFocusedBeforeModal = document.activeElement;
+    modal.hidden = false;
+    activeModal = modal;
+
+    const closeBtn = modal.querySelector("[data-modal-close]");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (!activeModal) return;
+    activeModal.hidden = true;
+    activeModal = null;
+
+    if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+      lastFocusedBeforeModal.focus();
+    }
+    lastFocusedBeforeModal = null;
+  }
+
+  const modalHelp = document.getElementById("modal-help");
+  const modalChangelog = document.getElementById("modal-changelog");
+  const btnOpenHelp = document.getElementById("btn-open-help");
+  const btnOpenChangelog = document.getElementById("btn-open-changelog");
+
+  if (btnOpenHelp && modalHelp) {
+    btnOpenHelp.addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal(modalHelp);
+    });
+  }
+
+  if (btnOpenChangelog && modalChangelog) {
+    btnOpenChangelog.addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal(modalChangelog);
+    });
+  }
+
+  [modalHelp, modalChangelog].forEach((modal) => {
+    if (!modal) return;
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    modal.querySelectorAll("[data-modal-close]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeModal();
+      });
+    });
+  });
 
   // Gerenciamento de Zoom para leitura de posts
   let currentZoom = parseFloat(localStorage.getItem("blog_post_zoom")) || 1.0;
@@ -204,6 +267,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", (event) => {
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+      return;
+    }
+
+    if (activeModal) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeModal();
+      }
+      return;
+    }
+
+    if (!isPostPage && (event.key === "?" || event.key === "!") && modalHelp) {
+      event.preventDefault();
+      openModal(modalHelp);
       return;
     }
 
