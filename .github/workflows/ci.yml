@@ -13,12 +13,17 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
         with:
-          ruby-version-file: '.ruby-version'
-          bundler-cache: true
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 'latest'
+          extended: true
 
       - name: Test static build
-        run: bundle exec ruby bin/build
+        run: |
+          chmod +x bin/build
+          ./bin/build

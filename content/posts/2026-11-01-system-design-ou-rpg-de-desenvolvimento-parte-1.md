@@ -2,11 +2,9 @@
 title: System Design ou RPG de Desenvolvimento, parte 1
 date: 2026-11-01
 slug: system-design-ou-rpg-de-desenvolvimento-parte-1
-published: true
+draft: false
 summary: Como uma entrevista de System Design me fez perceber que desenhar arquiteturas de software tem tudo a ver com uma boa sessão de RPG de mesa.
 ---
-
-# System Design ou RPG de Desenvolvimento, parte 1
 
 ## Introdução
 

@@ -40,3 +40,9 @@
 
 # Ignorar o arquivo local do ASDF para evitar busca de versões no Cloudflare
 .tool-versions
+
+# Hugo
+/bin/hugo
+.hugo_build.lock
+/resources
+

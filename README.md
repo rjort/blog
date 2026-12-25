@@ -1,11 +1,17 @@
 # Rjort Blog 🚀
 
-É pra ser um blog...
+Blog pessoal construído com [Hugo](https://gohugo.io/) e o tema [Hextra](https://github.com/imfing/hextra), mantendo a identidade visual retro terminal (TUI) e navegação por teclado.
 
-um dia pode ter essa url: rjort.dev
-
-se nao, sera alguma aleatoria do Cloudflare: https://blog-7ng.pages.dev/ 
+* Produção: [rjort.dev](https://rjort.dev) (ou Cloudflare Pages: [blog-7ng.pages.dev](https://blog-7ng.pages.dev/))
 
 ---
 
-Utilizo markdown para os posts, inspirado no Hextra.
+## Desenvolvimento Local
+
+```bash
+# Iniciar servidor local na porta 3000
+./bin/dev
+
+# Ou compilar o site estático para out/
+./bin/build
+```
